@@ -1,0 +1,14 @@
+---
+collections:
+  - name: community.general
+    version: "10.0.0"
+  - name: community.postgresql
+    version: "3.9.0"
+  - name: ansible.posix
+    version: "1.6.2"
+
+roles:
+  - name: nginx
+    src: git@github.com:tomaszmamczak-arch/ansible-role-nginx.git
+    scm: git
+    version: v1.0.0
