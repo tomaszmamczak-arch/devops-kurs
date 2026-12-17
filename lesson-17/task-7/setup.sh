@@ -17,7 +17,7 @@ sudo systemctl enable --now etcd
 etcdctl --endpoints=http://127.0.0.1:2379 endpoint health
 
 # 3. Haslo interaktywnie (nie trafia do repozytorium) i start 3 wezlow Patroni
-read -rsp "Enter password for lab DB users: " DB_PASS; echo
+read -rsp "Enter password for lab DB users: " DB_PASS; echo; [[ -n "$DB_PASS" ]] || { echo "Password cannot be empty!"; exit 1; }
 sudo mkdir -p /etc/patroni
 sudo install -d -o postgres -g postgres -m 700 /var/lib/postgresql/patroni /var/lib/postgresql/wal_archive_t7 /var/lib/postgresql/backups_t7
 
