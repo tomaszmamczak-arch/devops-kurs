@@ -1,0 +1,16 @@
+[Unit]
+Description=Patroni node %i
+After=network-online.target etcd.service
+Wants=network-online.target
+[Service]
+Type=simple
+User=postgres
+Group=postgres
+EnvironmentFile=/etc/patroni/%i.env
+ExecStart=/usr/bin/patroni /etc/patroni/%i.yml
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=process
+TimeoutSec=60
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

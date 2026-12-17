@@ -1,0 +1,47 @@
+scope: shop-cluster
+name: node1
+restapi:
+  listen: 127.0.0.1:8008
+  connect_address: 127.0.0.1:8008
+etcd3:
+  hosts: 127.0.0.1:2379
+bootstrap:
+  dcs:
+    ttl: 20
+    loop_wait: 5
+    retry_timeout: 5
+    maximum_lag_on_failover: 1048576
+    synchronous_mode: true
+    postgresql:
+      use_pg_rewind: true
+      use_slots: true
+      parameters:
+        wal_level: replica
+        hot_standby: "on"
+        wal_keep_size: 1024
+        max_wal_senders: 10
+        max_replication_slots: 10
+        max_slot_wal_keep_size: 4096
+        wal_log_hints: "on"
+        archive_mode: "on"
+        archive_timeout: 60
+        archive_command: "test ! -f /var/lib/postgresql/wal_archive_t7/%f && cp %p /var/lib/postgresql/wal_archive_t7/%f"
+  initdb:
+    - encoding: UTF8
+    - data-checksums
+  pg_hba:
+    - host replication replicator 127.0.0.1/32 scram-sha-256
+    - host all all 127.0.0.1/32 scram-sha-256
+postgresql:
+  listen: 127.0.0.1:5442
+  connect_address: 127.0.0.1:5442
+  data_dir: /var/lib/postgresql/patroni/node1
+  bin_dir: /usr/lib/postgresql/18/bin
+  pgpass: /var/lib/postgresql/patroni/.pgpass_node1
+  parameters:
+    unix_socket_directories: /var/run/postgresql
+tags:
+  nofailover: false
+  noloadbalance: false
+  clonefrom: false
+  nosync: false

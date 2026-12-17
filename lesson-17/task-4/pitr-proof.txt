@@ -1,0 +1,17 @@
+Target timestamp: 2026-12-17 16:51:01.029218+01
+Source: SELECT now() before DELETE (in prod: logs / pg_waldump)
+--- Primary (5432) after DELETE ---
+ id | customer | amount 
+----+----------+--------
+  1 | Jan      | 100.00
+  2 | Anna     | 200.00
+(2 rows)
+
+--- Restored (5435) after PITR ---
+ id | customer | amount  
+----+----------+---------
+  1 | Jan      |  100.00
+  2 | Anna     |  200.00
+  3 | VIP      | 9999.00
+(3 rows)
+
